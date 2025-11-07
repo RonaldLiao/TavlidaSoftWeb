@@ -58,8 +58,8 @@ export default function Header() {
                 </button>
               ) : (
                 <Link key={item.label} href={item.href}>
-                  <a
-                    className={`text-sm font-medium transition-colors ${
+                  <span
+                    className={`text-sm font-medium transition-colors cursor-pointer ${
                       location === item.href
                         ? "text-foreground"
                         : "text-foreground/80 hover:text-foreground"
@@ -67,7 +67,7 @@ export default function Header() {
                     data-testid={`link-nav-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                  </a>
+                  </span>
                 </Link>
               )
             ))}
@@ -108,13 +108,13 @@ export default function Header() {
                 </button>
               ) : (
                 <Link key={item.label} href={item.href}>
-                  <a
-                    className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+                  <span
+                    className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors cursor-pointer"
                     onClick={() => setIsMobileMenuOpen(false)}
                     data-testid={`link-mobile-nav-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                  </a>
+                  </span>
                 </Link>
               )
             ))}

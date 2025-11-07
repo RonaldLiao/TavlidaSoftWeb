@@ -36,16 +36,16 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/careers">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                     Careers
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/blog">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                     Blog
-                  </a>
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -65,16 +65,16 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/custom-development">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                     Custom Development
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/cloud-services">
-                  <a className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                     Cloud Services
-                  </a>
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -123,14 +123,14 @@ export default function Footer() {
           </p>
           <div className="flex gap-6">
             <Link href="/privacy">
-              <a className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                 Privacy Policy
-              </a>
+              </span>
             </Link>
             <Link href="/terms">
-              <a className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              <span className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                 Terms of Service
-              </a>
+              </span>
             </Link>
           </div>
         </div>
