@@ -20,11 +20,12 @@ export default function AdminLogin() {
     setIsLoading(true);
 
     try {
-      const result = await apiRequest<{ success: boolean; message: string }>(
+      const res = await apiRequest(
         "POST",
         "/api/admin/login",
         { username, password }
       );
+      const result = await res.json();
       
       if (result.success) {
         toast({

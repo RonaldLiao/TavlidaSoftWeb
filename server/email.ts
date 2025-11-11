@@ -86,7 +86,7 @@ export async function sendContactNotification(data: ContactEmailData): Promise<v
           </head>
           <body>
             <div class="header">
-              <h1>📧 New Contact Form Submission</h1>
+              <h1>New Contact Form Submission</h1>
             </div>
             <div class="content">
               <div class="field">
