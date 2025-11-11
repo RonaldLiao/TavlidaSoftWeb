@@ -1,12 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Gamepad2 } from "lucide-react";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import heroImage from "@assets/generated_images/Hero_workspace_technology_image_bc958fa0.png";
 
 export default function Hero() {
+  const [, setLocation] = useLocation();
+  
   const handleScroll = (id: string) => {
     const element = document.querySelector(id);
     element?.scrollIntoView({ behavior: "smooth" });
+  };
+  
+  const handleTavliClick = () => {
+    setLocation("/about");
+    setTimeout(() => {
+      const element = document.querySelector("#our-story");
+      element?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   };
 
   return (
@@ -51,12 +61,14 @@ export default function Hero() {
               Contact Us
             </Button>
           </div>
-          <Link href="/about#our-story">
-            <a className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm" data-testid="link-tavli-game">
-              <Gamepad2 className="h-4 w-4" />
-              <span>play a game of tavli!</span>
-            </a>
-          </Link>
+          <button
+            onClick={handleTavliClick}
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm cursor-pointer"
+            data-testid="link-tavli-game"
+          >
+            <Gamepad2 className="h-4 w-4" />
+            <span>play a game of tavli!</span>
+          </button>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -38,6 +39,16 @@ const values = [
 export default function About() {
   const [, setLocation] = useLocation();
   
+  // Handle hash navigation on page load
+  useEffect(() => {
+    if (window.location.hash === "#our-story") {
+      setTimeout(() => {
+        const element = document.querySelector("#our-story");
+        element?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, []);
+  
   const handleContactClick = () => {
     setLocation("/");
     setTimeout(() => {
@@ -50,9 +61,9 @@ export default function About() {
     <div className="min-h-screen">
       <Header />
       <main>
-        <section className="py-20 md:py-32 bg-gradient-to-b from-primary/5 to-background">
+        <section className="py-16 md:py-24 bg-gradient-to-b from-primary/5 to-background">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="text-center mb-16">
+            <div className="text-center">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mb-6">
                 About TavlidaSoft
               </h1>
@@ -60,15 +71,14 @@ export default function About() {
                 Empowering businesses through innovative software solutions since 2008
               </p>
             </div>
-
           </div>
         </section>
 
-        <section className="py-20 md:py-32 bg-background">
+        <section className="py-16 md:py-24 bg-background">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
               <div>
-                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
+                <h2 id="our-story" className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
                   Our Story
                 </h2>
                 <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
@@ -77,7 +87,7 @@ export default function About() {
                   meaning community. Just like the game brings people together around a board, we bring 
                   businesses and technology together through collaborative partnerships.
                 </p>
-                <div className="mb-6" id="our-story">
+                <div className="mb-6">
                   <a 
                     href="https://greek-tavli-rliao3091.replit.app" 
                     target="_blank" 
@@ -127,9 +137,9 @@ export default function About() {
           </div>
         </section>
 
-        <section className="py-20 md:py-32 bg-primary/5">
+        <section className="py-16 md:py-24 bg-primary/5">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
                 Our Values
               </h2>
@@ -156,13 +166,13 @@ export default function About() {
           </div>
         </section>
 
-        <section className="py-20 md:py-32 bg-background">
+        <section className="py-16 md:py-24 bg-background">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="text-center">
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
                 Why Choose TavlidaSoft?
               </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed">
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
                 We combine deep technical expertise with a commitment to understanding your business.
                 Our team doesn't just build software—we become your technology partner, invested in
                 your success.
