@@ -129,6 +129,13 @@ The design follows modern SaaS best practices with:
 
 ## Recent Changes
 
+- **2025-01-11**: Fixed production deployment session persistence
+  - Migrated from in-memory to PostgreSQL session storage for Autoscale
+  - Added `trust proxy` configuration for Replit's load balancer
+  - Enhanced session cookie settings for production HTTPS
+  - Fixed routing issues preventing admin dashboard access
+  - Login now persists correctly across instances and navigation
+
 - **2025-01-11**: Implemented email notifications and admin panel
   - Added Resend email integration for contact form notifications
   - Built admin authentication system with bcrypt and sessions

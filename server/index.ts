@@ -7,6 +7,11 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 const MemoryStore = createMemoryStore(session);
 const PostgresStore = connectPgSimple(session);
 
@@ -45,12 +50,15 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   store: sessionStore,
+  name: 'tavlidasoft.sid',
   cookie: {
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.NODE_ENV === 'production' ? 'lax' : 'lax',
-  }
+    sameSite: 'lax',
+    path: '/',
+  },
+  proxy: process.env.NODE_ENV === 'production',
 }));
 
 app.use(express.json({
