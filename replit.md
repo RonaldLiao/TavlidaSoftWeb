@@ -9,8 +9,10 @@ This is a modern, responsive corporate website built with React, Express, and Ty
 - Professional homepage with hero section
 - Solutions/services showcase
 - Feature highlights with visual examples
-- About section with company information
-- Functional contact form with database persistence
+- Comprehensive About Us page with company story, mission, and values
+- Functional contact form with email notifications
+- Admin authentication system with protected dashboard
+- Admin panel to view and manage contact submissions
 - Fully responsive design for desktop, tablet, and mobile
 
 ## Project Structure
@@ -22,8 +24,22 @@ This is a modern, responsive corporate website built with React, Express, and Ty
 
 ## Key Features
 
-### Contact Form
-The contact form allows visitors to send inquiries to TavlidaSoft. Submissions are validated and stored for follow-up.
+### Contact Form & Email Notifications
+The contact form allows visitors to send inquiries to TavlidaSoft. Submissions are:
+- Validated using Zod schemas
+- Stored in the database (or memory if no database configured)
+- Automatically trigger email notifications to the admin (when Resend credentials are configured)
+
+Email notifications include all submission details and are sent via Resend API. The system gracefully handles missing credentials by logging warnings while still saving the contact data.
+
+### Admin Panel
+A secure admin panel provides management capabilities:
+- **Authentication**: Secure login with bcrypt password hashing and session-based auth
+- **Dashboard**: View all contact form submissions with full details
+- **Protected Routes**: Admin endpoints require authentication
+- **Default Credentials**: Username: `admin`, Password: `admin123`
+
+Access the admin panel at `/admin/login`.
 
 ### Dual-Mode Storage
 The application supports two storage modes:
@@ -33,6 +49,19 @@ The application supports two storage modes:
 2. **Database Storage**: When `DATABASE_URL` environment variable is set, contact submissions are persisted to a PostgreSQL database. This is the recommended mode for production.
 
 The app automatically selects the appropriate storage mode at startup.
+
+### Environment Variables
+Configure these environment variables for full functionality:
+
+**Required for Production:**
+- `SESSION_SECRET` - Secret key for session encryption (auto-generated if not set)
+
+**Optional Features:**
+- `DATABASE_URL` - PostgreSQL connection string (enables database storage)
+- `RESEND_API_KEY` - Resend API key for email notifications
+- `ADMIN_EMAIL` - Email address to receive contact form notifications (e.g., rliao3090@yahoo.com)
+
+**Note**: The app works without optional variables but with reduced functionality (in-memory storage, no emails).
 
 ## Development
 
@@ -59,18 +88,33 @@ The app will automatically use database storage when `DATABASE_URL` is detected.
 
 ## API Endpoints
 
+### Public Endpoints
 - `POST /api/contact` - Submit a contact form
   - Body: `{ name: string, email: string, company?: string, message: string }`
   - Returns: `{ success: true, contact: Contact }` on success
+  - Triggers email notification if credentials configured
 
-- `GET /api/contacts` - Retrieve all contact submissions (newest first)
+### Admin Endpoints (Protected)
+- `POST /api/admin/login` - Admin login
+  - Body: `{ username: string, password: string }`
+  - Returns: `{ success: true }` and sets session cookie
+
+- `POST /api/admin/logout` - Admin logout
+  - Returns: `{ success: true }` and clears session
+
+- `GET /api/admin/session` - Check authentication status
+  - Returns: `{ success: true, isAuthenticated: boolean }`
+
+- `GET /api/contacts` - Retrieve all contact submissions (requires authentication)
   - Returns: `{ success: true, contacts: Contact[] }`
 
 ## Technologies
 
 - **Frontend**: React, TypeScript, Tailwind CSS, shadcn/ui, Wouter (routing)
-- **Backend**: Express.js, TypeScript
+- **Backend**: Express.js, TypeScript, Passport.js (authentication)
 - **Database**: PostgreSQL with Drizzle ORM
+- **Email**: Resend API
+- **Authentication**: bcrypt password hashing, express-session
 - **Validation**: Zod
 - **Build Tools**: Vite
 
@@ -85,8 +129,24 @@ The design follows modern SaaS best practices with:
 
 ## Recent Changes
 
+- **2025-01-11**: Implemented email notifications and admin panel
+  - Added Resend email integration for contact form notifications
+  - Built admin authentication system with bcrypt and sessions
+  - Created admin login page and protected dashboard
+  - Dashboard displays all contact submissions with formatted dates
+  - Email notifications gracefully handle missing credentials
+  - Complete end-to-end testing confirms all features working correctly
+
 - **2025-01-07**: Implemented dual-mode storage system
   - Added support for both in-memory and database-backed storage
   - App now works without DATABASE_URL (in-memory mode)
   - Database mode automatically activates when DATABASE_URL is set
   - Contact form submissions tested and working in both modes
+
+## Security Notes
+
+- Admin credentials are hashed using bcrypt (cost factor 10)
+- Sessions use secure cookies with httpOnly flag
+- Protected routes require authentication via middleware
+- Change default admin password in production environments
+- Store SESSION_SECRET securely in production
