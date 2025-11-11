@@ -61,20 +61,6 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-              {stats.map((stat, index) => {
-                const Icon = stat.icon;
-                return (
-                  <Card key={index} data-testid={`stat-card-${index}`} className="hover-elevate">
-                    <CardContent className="p-6 text-center">
-                      <Icon className="h-10 w-10 text-primary mb-4 mx-auto" />
-                      <div className="text-3xl font-semibold mb-2">{stat.value}</div>
-                      <div className="text-sm text-muted-foreground">{stat.label}</div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
           </div>
         </section>
 
