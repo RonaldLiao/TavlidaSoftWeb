@@ -12,7 +12,7 @@ export default function Hero() {
   };
   
   const handleTavliClick = () => {
-    setLocation("/about");
+    setLocation("/about#our-story");
     setTimeout(() => {
       const element = document.querySelector("#our-story");
       element?.scrollIntoView({ behavior: "smooth" });

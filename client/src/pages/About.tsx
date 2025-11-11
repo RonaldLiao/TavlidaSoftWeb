@@ -41,11 +41,19 @@ export default function About() {
   
   // Handle hash navigation on page load
   useEffect(() => {
-    if (window.location.hash === "#our-story") {
-      setTimeout(() => {
+    const hash = window.location.hash;
+    if (hash === "#our-story") {
+      // Use a longer timeout to ensure DOM is fully rendered
+      const scrollToSection = () => {
         const element = document.querySelector("#our-story");
-        element?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      };
+      
+      // Try immediately and after delays to ensure it works
+      setTimeout(scrollToSection, 100);
+      setTimeout(scrollToSection, 300);
     }
   }, []);
   
