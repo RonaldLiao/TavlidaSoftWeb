@@ -91,16 +91,16 @@ export default function About() {
                   meaning community. Just like the game brings people together around a board, we bring 
                   businesses and technology together through collaborative partnerships.
                 </p>
-                <div className="mb-6">
+                <div className="mb-6" id="our-story">
                   <a 
                     href="https://greek-tavli-rliao3091.replit.app" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
-                    data-testid="link-tavli-game"
+                    data-testid="link-tavli-game-external"
                   >
                     <Gamepad2 className="h-5 w-5" />
-                    <span className="font-medium">Try playing Tavli yourself!</span>
+                    <span className="font-medium">Tavli Game</span>
                   </a>
                 </div>
                 <p className="text-lg text-muted-foreground mb-6 leading-relaxed">

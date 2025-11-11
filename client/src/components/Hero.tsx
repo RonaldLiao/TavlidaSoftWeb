@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Gamepad2 } from "lucide-react";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Hero_workspace_technology_image_bc958fa0.png";
 
 export default function Hero() {
@@ -29,25 +30,33 @@ export default function Hero() {
           Transform your business with cutting-edge technology. TavlidaSoft delivers
           custom software solutions that drive growth, efficiency, and innovation.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button
-            size="lg"
-            onClick={() => handleScroll("#solutions")}
-            className="text-base group"
-            data-testid="button-explore-solutions"
-          >
-            Explore Solutions
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => handleScroll("#contact")}
-            className="text-base bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20"
-            data-testid="button-contact-us"
-          >
-            Contact Us
-          </Button>
+        <div className="flex flex-col gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button
+              size="lg"
+              onClick={() => handleScroll("#solutions")}
+              className="text-base group"
+              data-testid="button-explore-solutions"
+            >
+              Explore Solutions
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => handleScroll("#contact")}
+              className="text-base bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20"
+              data-testid="button-contact-us"
+            >
+              Contact Us
+            </Button>
+          </div>
+          <Link href="/about#our-story">
+            <a className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm" data-testid="link-tavli-game">
+              <Gamepad2 className="h-4 w-4" />
+              <span>play a game of tavli!</span>
+            </a>
+          </Link>
         </div>
       </div>
     </section>
