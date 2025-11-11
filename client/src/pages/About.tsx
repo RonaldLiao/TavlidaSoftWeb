@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
-import { Users, Award, Code2, TrendingUp, Target, Heart, Zap, Shield } from "lucide-react";
+import { Users, Award, Code2, TrendingUp, Target, Heart, Zap, Shield, Gamepad2 } from "lucide-react";
 
 const stats = [
   { icon: Users, value: "500+", label: "Clients Served" },
@@ -91,6 +91,18 @@ export default function About() {
                   meaning community. Just like the game brings people together around a board, we bring 
                   businesses and technology together through collaborative partnerships.
                 </p>
+                <div className="mb-6">
+                  <a 
+                    href="https://greek-tavli-rliao3091.replit.app" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+                    data-testid="link-tavli-game"
+                  >
+                    <Gamepad2 className="h-5 w-5" />
+                    <span className="font-medium">Try playing Tavli yourself!</span>
+                  </a>
+                </div>
                 <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
                   Founded in 2008, TavlidaSoft began with a simple vision: to help businesses harness
                   the power of technology to achieve their goals. What started as a small team of
