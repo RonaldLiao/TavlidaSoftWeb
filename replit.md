@@ -150,3 +150,13 @@ The design follows modern SaaS best practices with:
 - Protected routes require authentication via middleware
 - Change default admin password in production environments
 - Store SESSION_SECRET securely in production
+
+## Session Management
+
+**Development**: Uses in-memory session storage (sessions reset on server restart)
+
+**Production**: Uses PostgreSQL session storage for persistent sessions across instances
+- Required for Replit Autoscale deployments which are stateless
+- Sessions persist in database table called "session" (auto-created)
+- Ensures login works correctly across multiple instances and server restarts
+- Uses traditional `pg` Pool (compatible with Neon PostgreSQL)

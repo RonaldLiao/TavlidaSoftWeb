@@ -1,11 +1,14 @@
 import express, { type Request, Response, NextFunction } from "express";
 import session from "express-session";
 import createMemoryStore from "memorystore";
+import connectPgSimple from "connect-pg-simple";
+import pg from "pg";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
 const MemoryStore = createMemoryStore(session);
+const PostgresStore = connectPgSimple(session);
 
 declare module 'http' {
   interface IncomingMessage {
@@ -20,17 +23,33 @@ declare module 'express-session' {
   }
 }
 
+let sessionStore;
+
+if (process.env.DATABASE_URL) {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  sessionStore = new PostgresStore({
+    pool: pool,
+    tableName: 'session',
+    createTableIfMissing: true,
+  });
+  log("Using PostgreSQL session store");
+} else {
+  sessionStore = new MemoryStore({
+    checkPeriod: 86400000
+  });
+  log("Using in-memory session store");
+}
+
 app.use(session({
   secret: process.env.SESSION_SECRET || 'tavlidasoft-secret-key-change-in-production',
   resave: false,
   saveUninitialized: false,
-  store: new MemoryStore({
-    checkPeriod: 86400000
-  }),
+  store: sessionStore,
   cookie: {
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'lax' : 'lax',
   }
 }));
 
