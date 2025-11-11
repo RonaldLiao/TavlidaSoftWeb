@@ -155,9 +155,11 @@ export default function Contact() {
                 <div>
                   <h4 className="font-semibold mb-1">Location</h4>
                   <p className="text-muted-foreground">
-                    123 Innovation Drive
+                    701 Ann St
                     <br />
-                    Tech City, TC 12345
+                    Stroudsburg, PA 18360
+                    <br />
+                    United States
                   </p>
                 </div>
               </CardContent>
