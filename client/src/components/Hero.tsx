@@ -63,10 +63,10 @@ export default function Hero() {
           </div>
           <button
             onClick={handleTavliClick}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/30 text-white rounded-md hover-elevate active-elevate-2 transition-all cursor-pointer text-sm font-medium"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm cursor-pointer"
             data-testid="link-tavli-game"
           >
-            <Gamepad2 className="h-5 w-5 text-primary" />
+            <Gamepad2 className="h-4 w-4" />
             <span>play a game of tavli!</span>
           </button>
         </div>

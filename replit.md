@@ -129,13 +129,6 @@ The design follows modern SaaS best practices with:
 
 ## Recent Changes
 
-- **2025-01-11**: Homepage refinements and navigation improvements
-  - Removed "Our Mission" section from homepage to avoid duplication with About page
-  - Enhanced game link visibility with glassmorphism styling and primary-colored icon
-  - Implemented three distinct navigation paths to About page with deep linking support
-  - Arrow icon navigates to `/about` (top), tavli link to `/about#our-story` (scrolls to section)
-  - Direct URL deep linking works reliably with retry logic
-
 - **2025-01-11**: Fixed production deployment session persistence
   - Migrated from in-memory to PostgreSQL session storage for Autoscale
   - Added `trust proxy` configuration for Replit's load balancer
