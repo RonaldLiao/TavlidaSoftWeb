@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Gamepad2 } from "lucide-react";
 import { useLocation } from "wouter";
-import heroImage from "@assets/stock_images/modern_technology_wo_df06f324.jpg";
+import heroImage from "@assets/generated_images/Space_galaxy_stars_background_e3254e7b.png";
 
 export default function Hero() {
   const [, setLocation] = useLocation();
@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <img
           src={heroImage}
-          alt="Modern technology workspace"
+          alt="Space background with stars and galaxy"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/60 to-black/70" />
