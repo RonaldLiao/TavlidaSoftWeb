@@ -54,6 +54,9 @@ export default function About() {
       // Try immediately and after delays to ensure it works
       setTimeout(scrollToSection, 100);
       setTimeout(scrollToSection, 300);
+    } else {
+      // No hash, scroll to top
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, []);
   
