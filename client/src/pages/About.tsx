@@ -86,6 +86,12 @@ export default function About() {
                   Our Story
                 </h2>
                 <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                  Our name tells our story. "Tavlida" combines <span className="font-semibold text-foreground">tavli</span>—a 
+                  classic Greek game of strategy and skill—with <span className="font-semibold text-foreground">da</span>, 
+                  meaning community. Just like the game brings people together around a board, we bring 
+                  businesses and technology together through collaborative partnerships.
+                </p>
+                <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
                   Founded in 2008, TavlidaSoft began with a simple vision: to help businesses harness
                   the power of technology to achieve their goals. What started as a small team of
                   passionate developers has grown into a full-service software company serving clients
