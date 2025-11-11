@@ -40,8 +40,8 @@ export default function Hero() {
           Transform your business with cutting-edge technology. TavlidaSoft delivers
           custom software solutions that drive growth, efficiency, and innovation.
         </p>
-        <div className="flex flex-col gap-4 justify-center items-center">
-          <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col gap-6 md:gap-8 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 md:gap-6">
             <Button
               size="lg"
               onClick={() => handleScroll("#solutions")}
