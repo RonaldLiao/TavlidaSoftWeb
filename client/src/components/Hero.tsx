@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Gamepad2 } from "lucide-react";
 import { useLocation } from "wouter";
-import heroImage from "@assets/generated_images/Hero_workspace_technology_image_bc958fa0.png";
+import heroImage from "@assets/stock_images/modern_technology_wo_df06f324.jpg";
 
 export default function Hero() {
   const [, setLocation] = useLocation();
