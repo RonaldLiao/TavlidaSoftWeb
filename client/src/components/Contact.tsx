@@ -155,7 +155,7 @@ export default function Contact() {
                 <div>
                   <h4 className="font-semibold mb-1">Location</h4>
                   <p className="text-muted-foreground">
-                    701 Ann St
+                    701 Ann St #175
                     <br />
                     Stroudsburg, PA 18360
                     <br />
