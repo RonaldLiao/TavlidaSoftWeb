@@ -20,6 +20,7 @@ export default function Header() {
     { label: "Home", href: "/" },
     { label: "Solutions", href: "#solutions" },
     { label: "About", href: "/about" },
+    { label: "Partners", href: "/partners" },
     { label: "Contact", href: "#contact" },
   ];
 
