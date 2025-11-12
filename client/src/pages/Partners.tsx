@@ -6,31 +6,10 @@ import { ExternalLink } from "lucide-react";
 const partners = [
   {
     id: 1,
-    name: "TechCorp Solutions",
-    description: "Leading provider of enterprise software solutions with over 20 years of experience in digital transformation.",
-    website: "https://techcorp.example.com",
-    logo: "TC"
-  },
-  {
-    id: 2,
-    name: "CloudScale Inc",
-    description: "Specializing in cloud infrastructure and scalability solutions for growing businesses worldwide.",
-    website: "https://cloudscale.example.com",
-    logo: "CS"
-  },
-  {
-    id: 3,
-    name: "DataWise Analytics",
-    description: "Advanced data analytics and business intelligence platform helping companies make data-driven decisions.",
-    website: "https://datawise.example.com",
-    logo: "DW"
-  },
-  {
-    id: 4,
-    name: "SecureNet Systems",
-    description: "Cybersecurity experts providing comprehensive protection solutions for businesses of all sizes.",
-    website: "https://securenet.example.com",
-    logo: "SN"
+    name: "FIFA",
+    description: "Comprehensive FIFA information hub featuring tournaments, teams, players, and historical data from the world of football.",
+    website: "https://fifa-info-hub-rliao3091.replit.app/",
+    logo: "FIFA"
   }
 ];
 
