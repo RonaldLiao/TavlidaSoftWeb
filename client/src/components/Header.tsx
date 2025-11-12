@@ -25,7 +25,18 @@ export default function Header() {
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    if (href.startsWith("#")) {
+    if (href === "/") {
+      if (location === "/") {
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 0);
+      } else {
+        setLocation("/");
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 100);
+      }
+    } else if (href.startsWith("#")) {
       if (location === "/") {
         const element = document.querySelector(href);
         element?.scrollIntoView({ behavior: "smooth" });
@@ -55,11 +66,15 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              item.href.startsWith("#") ? (
+              item.href.startsWith("#") || item.href === "/" ? (
                 <button
                   key={item.label}
                   onClick={() => handleNavClick(item.href)}
-                  className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+                  className={`text-sm font-medium transition-colors ${
+                    location === item.href
+                      ? "text-foreground"
+                      : "text-foreground/80 hover:text-foreground"
+                  }`}
                   data-testid={`button-nav-${item.label.toLowerCase()}`}
                 >
                   {item.label}
@@ -105,7 +120,7 @@ export default function Header() {
         <div className="md:hidden border-t bg-background/95 backdrop-blur-md">
           <nav className="flex flex-col gap-4 p-6">
             {navItems.map((item) => (
-              item.href.startsWith("#") ? (
+              item.href.startsWith("#") || item.href === "/" ? (
                 <button
                   key={item.label}
                   onClick={() => handleNavClick(item.href)}
