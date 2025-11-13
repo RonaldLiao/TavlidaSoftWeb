@@ -106,7 +106,7 @@ export default function About() {
                     className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
                     data-testid="link-tavli-game-external"
                   >
-                    <span className="bg-primary p-2 rounded-md">
+                    <span className="bg-primary p-1 rounded-md">
                       <Gamepad2 className="h-5 w-5 text-primary-foreground" />
                     </span>
                     <span className="font-medium">Tavli Game</span>
