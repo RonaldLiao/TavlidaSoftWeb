@@ -66,7 +66,9 @@ export default function Hero() {
             className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors text-sm cursor-pointer"
             data-testid="link-tavli-game"
           >
-            <Gamepad2 className="h-4 w-4" />
+            <span className="bg-primary p-2 rounded-md">
+              <Gamepad2 className="h-4 w-4 text-primary-foreground" />
+            </span>
             <span>play a game of tavli!</span>
           </button>
         </div>
