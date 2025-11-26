@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Code, Cloud, Workflow, Shield, Database, Zap, ExternalLink } from "lucide-react";
 import fifaWorldCup26Image from "@assets/image_1764149227606.png";
 import eventsWorldImage from "@assets/image_1764149359033.png";
+import finnOrbitImage from "@assets/image_1764149609780.png";
 
 const solutions = [
   {
@@ -49,7 +50,7 @@ export default function Solutions() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           <a 
             href="https://worldcup26.fans/" 
             target="_blank" 
@@ -69,12 +70,11 @@ export default function Solutions() {
                 <div className="inline-flex items-center gap-2 text-sm text-primary font-medium mb-3">
                   <span className="bg-primary/10 px-3 py-1 rounded-full">Featured Project</span>
                 </div>
-                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
                   FIFA World Cup 26
                 </h3>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  The ultimate fan community platform for the 2026 FIFA World Cup. Connect with fans worldwide 
-                  and stay updated with tournament news.
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  The ultimate fan community platform for the 2026 FIFA World Cup. Connect with fans worldwide.
                 </p>
                 <div className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
                   <span>Visit Website</span>
@@ -103,12 +103,44 @@ export default function Solutions() {
                 <div className="inline-flex items-center gap-2 text-sm text-primary font-medium mb-3">
                   <span className="bg-primary/10 px-3 py-1 rounded-full">Featured Project</span>
                 </div>
-                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
                   EventsWorld
                 </h3>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Discover concerts, sports, festivals, and theater events happening around the globe. 
-                  Find and explore events worldwide.
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  Discover concerts, sports, festivals, and theater events happening around the globe.
+                </p>
+                <div className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
+                  <span>Visit Website</span>
+                  <ExternalLink className="h-4 w-4" />
+                </div>
+              </div>
+            </Card>
+          </a>
+
+          <a 
+            href="https://invest-sage-rliao3091.replit.app/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="block group"
+            data-testid="link-finn-orbit"
+          >
+            <Card className="overflow-hidden hover-elevate h-full">
+              <div className="relative aspect-video">
+                <img 
+                  src={finnOrbitImage} 
+                  alt="FinnOrbit - Investment Portfolio Tracker"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="p-6">
+                <div className="inline-flex items-center gap-2 text-sm text-primary font-medium mb-3">
+                  <span className="bg-primary/10 px-3 py-1 rounded-full">Featured Project</span>
+                </div>
+                <h3 className="text-xl font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
+                  FinnOrbit
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  Track your investment portfolio performance vs S&P 500. Real-time analytics and insights.
                 </p>
                 <div className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
                   <span>Visit Website</span>
