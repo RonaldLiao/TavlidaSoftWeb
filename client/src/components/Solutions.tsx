@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Code, Cloud, Workflow, Shield, Database, Zap, ExternalLink } from "lucide-react";
-import fifaWorldCup26Image from "@assets/image_1764150717667.png";
+import fifaWorldCup26Image from "@assets/image_1764150908089.png";
 import eventsWorldImage from "@assets/image_1764149359033.png";
 import finnOrbitImage from "@assets/image_1764149609780.png";
 import electionInfoImage from "@assets/image_1764149752374.png";
