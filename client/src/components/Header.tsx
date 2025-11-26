@@ -67,7 +67,16 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              item.href.startsWith("#") || item.href === "/" ? (
+              item.label === "Solutions" ? (
+                <button
+                  key={item.label}
+                  onClick={() => handleNavClick(item.href)}
+                  className="text-sm font-semibold bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors"
+                  data-testid={`button-nav-${item.label.toLowerCase()}`}
+                >
+                  {item.label}
+                </button>
+              ) : item.href.startsWith("#") || item.href === "/" ? (
                 <button
                   key={item.label}
                   onClick={() => handleNavClick(item.href)}
@@ -121,7 +130,16 @@ export default function Header() {
         <div className="md:hidden border-t bg-background/95 backdrop-blur-md">
           <nav className="flex flex-col gap-4 p-6">
             {navItems.map((item) => (
-              item.href.startsWith("#") || item.href === "/" ? (
+              item.label === "Solutions" ? (
+                <button
+                  key={item.label}
+                  onClick={() => handleNavClick(item.href)}
+                  className="text-sm font-semibold bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors text-center"
+                  data-testid={`button-mobile-nav-${item.label.toLowerCase()}`}
+                >
+                  {item.label}
+                </button>
+              ) : item.href.startsWith("#") || item.href === "/" ? (
                 <button
                   key={item.label}
                   onClick={() => handleNavClick(item.href)}
