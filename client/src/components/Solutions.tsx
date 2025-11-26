@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Code, Cloud, Workflow, Shield, Database, Zap } from "lucide-react";
+import { Code, Cloud, Workflow, Shield, Database, Zap, ExternalLink } from "lucide-react";
+import fifaWorldCup26Image from "@assets/generated_images/fifa_world_cup_26_website_mockup.png";
 
 const solutions = [
   {
@@ -45,6 +46,44 @@ export default function Solutions() {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Comprehensive software solutions designed to address your unique business challenges
           </p>
+        </div>
+
+        <div className="mb-16">
+          <a 
+            href="https://worldcup26.fans/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="block group"
+            data-testid="link-fifa-world-cup-26"
+          >
+            <Card className="overflow-hidden hover-elevate">
+              <div className="grid lg:grid-cols-2 gap-0">
+                <div className="relative aspect-video lg:aspect-auto">
+                  <img 
+                    src={fifaWorldCup26Image} 
+                    alt="FIFA World Cup 26 Fan Community Website"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-8 lg:p-12 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-2 text-sm text-primary font-medium mb-3">
+                    <span className="bg-primary/10 px-3 py-1 rounded-full">Featured Project</span>
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-4 group-hover:text-primary transition-colors">
+                    FIFA World Cup 26
+                  </h3>
+                  <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+                    The ultimate fan community platform for the 2026 FIFA World Cup. Connect with fans worldwide, 
+                    follow your favorite teams, and stay updated with the latest tournament news and events.
+                  </p>
+                  <div className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
+                    <span>Visit Website</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
