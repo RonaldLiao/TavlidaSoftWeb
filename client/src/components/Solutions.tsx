@@ -59,7 +59,7 @@ export default function Solutions() {
             className="block group"
             data-testid="link-fifa-world-cup-26"
           >
-            <Card className="overflow-hidden hover-elevate h-full">
+            <Card className="overflow-hidden hover-elevate h-full rounded-none">
               <div className="relative aspect-video">
                 <img 
                   src={fifaWorldCup26Image} 
@@ -92,7 +92,7 @@ export default function Solutions() {
             className="block group"
             data-testid="link-events-world"
           >
-            <Card className="overflow-hidden hover-elevate h-full">
+            <Card className="overflow-hidden hover-elevate h-full rounded-none">
               <div className="relative aspect-video">
                 <img 
                   src={eventsWorldImage} 
@@ -125,7 +125,7 @@ export default function Solutions() {
             className="block group"
             data-testid="link-finn-orbit"
           >
-            <Card className="overflow-hidden hover-elevate h-full">
+            <Card className="overflow-hidden hover-elevate h-full rounded-none">
               <div className="relative aspect-video">
                 <img 
                   src={finnOrbitImage} 
@@ -158,7 +158,7 @@ export default function Solutions() {
             className="block group"
             data-testid="link-election-info"
           >
-            <Card className="overflow-hidden hover-elevate h-full">
+            <Card className="overflow-hidden hover-elevate h-full rounded-none">
               <div className="relative aspect-video">
                 <img 
                   src={electionInfoImage} 
