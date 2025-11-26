@@ -3,6 +3,7 @@ import { Code, Cloud, Workflow, Shield, Database, Zap, ExternalLink } from "luci
 import fifaWorldCup26Image from "@assets/image_1764149227606.png";
 import eventsWorldImage from "@assets/image_1764149359033.png";
 import finnOrbitImage from "@assets/image_1764149609780.png";
+import electionInfoImage from "@assets/image_1764149752374.png";
 
 const solutions = [
   {
@@ -50,7 +51,7 @@ export default function Solutions() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
           <a 
             href="https://worldcup26.fans/" 
             target="_blank" 
@@ -141,6 +142,39 @@ export default function Solutions() {
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                   Track your investment portfolio performance vs S&P 500. Real-time analytics and insights.
+                </p>
+                <div className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
+                  <span>Visit Website</span>
+                  <ExternalLink className="h-4 w-4" />
+                </div>
+              </div>
+            </Card>
+          </a>
+
+          <a 
+            href="https://geo-civics-2026-rliao3091.replit.app/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="block group"
+            data-testid="link-election-info"
+          >
+            <Card className="overflow-hidden hover-elevate h-full">
+              <div className="relative aspect-video">
+                <img 
+                  src={electionInfoImage} 
+                  alt="2026 Election Info - Know Your Candidates"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="p-6">
+                <div className="inline-flex items-center gap-2 text-sm text-primary font-medium mb-3">
+                  <span className="bg-primary/10 px-3 py-1 rounded-full">Featured Project</span>
+                </div>
+                <h3 className="text-xl font-semibold tracking-tight mb-3 group-hover:text-primary transition-colors">
+                  2026 Election Info
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  Know your candidates. Comprehensive election information to help voters make informed decisions.
                 </p>
                 <div className="inline-flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
                   <span>Visit Website</span>
