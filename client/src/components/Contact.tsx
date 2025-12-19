@@ -144,7 +144,13 @@ export default function Contact() {
                 <Mail className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold mb-1">Email</h4>
-                  <p className="text-muted-foreground">contact@tavlidasoft.com</p>
+                  <a 
+                    href="mailto:contact@tavlidasoft.com"
+                    className="text-primary hover:text-primary/80 transition-colors"
+                    data-testid="link-email-contact"
+                  >
+                    contact@tavlidasoft.com
+                  </a>
                 </div>
               </CardContent>
             </Card>
